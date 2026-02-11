@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="asset/css/style.css">
+    <title>Nectar HUD</title>
+    <script src="https://kit.fontawesome.com/800ea6bf70.js" crossorigin="anonymous"></script>
+    <style>
+        /* Keep new clock design as requested */
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap');
+
+        .clock-container {
+            position: absolute;
+            right: 2vh;
+            bottom: 2vh;
+            text-align: right;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .clock {
+            font-size: 3.5vh;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            line-height: 1;
+            margin: 0;
+            padding: 0;
+        }
+
+        .date {
+            font-size: 1.4vh;
+            color: #008cff;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-top: -2px;
+        }
+
+        /* Hide old clock from CSS if it exists */
+        .Time-Date {
+            display: none !important;
+        }
+    </style>
+    <script>
+        // --- HUD LOGIC ---
+        window.receiveData = function (dataStr) {
+            try {
+                const data = JSON.parse(dataStr);
+                if (data.action === "update") {
+                    updateHUD(data);
+                }
+            } catch (e) {
+                console.error("JSON Parse Error:", e);
+            }
+        };
+
+        function updateHUD(data) {
+            const elId = document.getElementById('playerid');
+            if (elId) elId.innerText = (data.PlayerId !== undefined) ? data.PlayerId : "0";
+
+            const hp = (data.health !== undefined) ? data.health : 0;
+            const elHpText = document.getElementById('healtlevel');
+            if (elHpText) elHpText.innerText = Math.floor(hp) + "%";
+
+            const elHpBar = document.querySelector(".interface-status-health-bar");
+            if (elHpBar) {
+                elHpBar.style.width = hp + "%";
+                if (hp < 30) elHpBar.classList.add('alert');
+                else elHpBar.classList.remove('alert');
+            }
+
+            const elArBar = document.querySelector(".interface-status-armor-bar");
+            if (elArBar) elArBar.style.width = (data.armor || 0) + "%";
+
+            const elStBar = document.querySelector(".interface-status-stamina-bar");
+            if (elStBar) elStBar.style.width = (data.stamina !== undefined ? data.stamina : 100) + "%";
+
+            const dashMax = 7.54;
+            const elFood = document.getElementById('food');
+            if (elFood) {
+                const val = (data.hunger !== undefined) ? data.hunger : 100;
+                elFood.style.strokeDashoffset = dashMax - (dashMax * val) / 100 + 'vh';
+                const elFoodPct = document.getElementById('food-percent');
+                if (elFoodPct) elFoodPct.innerText = Math.floor(val) + "%";
+            }
+
+            const elThirst = document.getElementById('thirst');
+            if (elThirst) {
+                const val = (data.thirst !== undefined) ? data.thirst : 100;
+                elThirst.style.strokeDashoffset = dashMax - (dashMax * val) / 100 + 'vh';
+                const elThirstPct = document.getElementById('thirst-percent');
+                if (elThirstPct) elThirstPct.innerText = Math.floor(val) + "%";
+            }
+        }
+
+        function startTime() {
+            var today = new Date();
+            var h = (today.getHours() < 10 ? "0" : "") + today.getHours();
+            var m = (today.getMinutes() < 10 ? "0" : "") + today.getMinutes();
+            const timeEl = document.getElementById('time');
+            if (timeEl) timeEl.textContent = h + ":" + m;
+            setTimeout(startTime, 1000);
+        }
+
+        function updateDate() {
+            let today = new Date();
+            let day = (today.getDate() < 10 ? "0" : "") + today.getDate();
+            let month = ((today.getMonth() + 1) < 10 ? "0" : "") + (today.getMonth() + 1);
+            let year = today.getFullYear();
+            const dateEl = document.getElementById("calendar");
+            if (dateEl) dateEl.textContent = day + "/" + month + "/" + year;
+        }
+
+        window.onload = function () {
+            startTime();
+            updateDate();
+            // if (window.Android) window.Android.sendToGame("HUD Reverted with New Clock");
+        };
+    </script>
+</head>
+
+<body style="background: transparent !important;">
+    <section>
+        <div class="interface">
+            <div class="interface-player-id"> ID : <span id="playerid">1234</span> </div>
+
+            <i class="fa-solid fa-volume"></i>
+            <div id="textmic">Normal</div>
+            <div class="micbox">
+                <div id="micna1"></div>
+                <div id="micna2"></div>
+                <div id="micna3"></div>
+            </div>
+
+            <div class="interface-status-player">
+                <div class="interface-status-health">
+                    <span class="text"><span id="healtlevel">100%</span></span>
+                    <div class="interface-status-health-bar"></div>
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div class="interface-status-armor">
+                    <div class="interface-status-armor-bar"></div>
+                </div>
+                <div class="interface-status-stamina">
+                    <div class="interface-status-stamina-bar"></div>
+                </div>
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div class="interface-status">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="3.212vh" height="3.212vh">
+                    <defs>
+                        <linearGradient id="GradientColorfood">
+                            <stop offset="0%" stop-color="#FFB300" />
+                            <stop offset="100%" stop-color="#E65100" />
+                        </linearGradient>
+                    </defs>
+                    <circle id="food" cx="1.6vh" cy="1.6vh" r="1.2vh" stroke-linecap="round" />
+                </svg>
+                <div class="status-percent" id="food-percent">100%</div>
+                <div class="bg-icon"></div>
+                <i class="fa-solid fa-burger-cheese"></i>
+            </div>
+
+            <div class="interface-status">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="3.212vh" height="3.212vh">
+                    <defs>
+                        <linearGradient id="GradientColor3">
+                            <stop offset="0%" stop-color="#03A9F4" />
+                            <stop offset="100%" stop-color="#01579B" />
+                        </linearGradient>
+                    </defs>
+                    <circle id="thirst" cx="1.6vh" cy="1.6vh" r="1.2vh" stroke-linecap="round" />
+                </svg>
+                <div class="status-percent" id="thirst-percent">100%</div>
+                <div class="bg-icon"></div>
+                <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Premium Clock (kept) -->
+    <div class="clock-container">
+        <div class="clock" id="time">00:00</div>
+        <div class="date" id="calendar">00/00/2026</div>
+    </div>
+</body>
+
+</html>

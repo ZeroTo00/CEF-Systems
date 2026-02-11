@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt&display=swap');
+
+
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: 'Prompt', sans-serif;
+    user-select: none;
+    -o-user-select: none;
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -webkit-user-select: none;
+
+}
+
+body {
+    overflow: hidden;
+    /* display: none; */
+}
+
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url("https://cdn.discordapp.com/attachments/767693677316276255/1115692437034254406/image.png");
+    /* background-image: url("https://cdn.discordapp.com/attachments/862893813025996811/1129329069574598657/image.png"); */
+    /* background-image: url("https://cdn.discordapp.com/attachments/1086283419761262603/1124678878397476874/image.png"); */
+    background-size: cover;
+}
+
+.bg-color {
+    position: absolute;
+    width: 206.7vh;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.269);
+}
+
+
+.interface {
+    position: absolute;
+    left: 3vh;
+    bottom: 3vh;
+    width: 45vh;
+    height: 7vh;
+    display: flex;
+    align-items: center;
+    /* transform: scale(1.5); */
+
+    /* border: 1px solid red; */
+    /* left: 15vh;
+    bottom: 5vh; */
+}
+
+.interface-status-player {
+    position: relative;
+    width: 30vh;
+    height: 8vh;
+    background-image: url('https://media.discordapp.net/attachments/1187775073071931392/1212346185726296124/bg1.png?ex=6603f55e&is=65f1805e&hm=4cb2253e56da10ebe840e2bd307bf39ac669df1e04e47e23aa7c144659737c1f&=&format=webp&quality=lossless');
+    background-size: cover;
+    /* filter: drop-shadow(0 0 .3vh); */
+    /* border: 1px solid red; */
+}
+
+.interface-status-health {
+    position: absolute;
+    width: 92%;
+    height: 2.5vh;
+    left: 50%;
+    top: 64%;
+    border-radius: 0.5vh;
+    transform: translate(-50%, -50%);
+    background: rgb(36, 36, 36);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* background: rgb(80,81,238);
+background: linear-gradient(45deg, rgba(80,81,238,1) 22%, rgba(19,172,252,1) 100%); */
+
+.interface-status-health-bar {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: rgb(238, 80, 80);
+    background: linear-gradient(40deg, rgb(30, 108, 252) 22%, rgb(89, 145, 249) 100%);
+    border-radius: 0.5vh;
+    transition: all .2s;
+}
+
+.interface-status-armor-bar {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: rgb(223, 235, 251);
+    background: linear-gradient(45deg, rgba(223, 235, 251, 1) 22%, rgba(180, 208, 240, 1) 100%);
+    clip-path: polygon(0 0, 100% 0%, 97% 100%, 0% 100%);
+    border-radius: 0.2vh 0vh 0vh 0.2vh;
+    transition: all .2s;
+}
+
+.interface-status-stamina-bar {
+    position: relative;
+    height: 100%;
+    width: 40%;
+    background: rgb(0, 0, 0);
+    background: linear-gradient(45deg, rgba(223, 235, 251, 1) 22%, rgba(180, 208, 240, 1) 100%);
+    border-radius: 1vh;
+    transition: all .5s ease-out;
+}
+
+.interface-player-id {
+    position: absolute;
+    color: #ccc;
+    z-index: 999;
+    font-size: 1.4vh;
+    font-weight: bolder;
+    left: 3%;
+    top: 14%;
+    text-align: center;
+    width: 13%;
+}
+
+.fa-heart-pulse {
+    position: absolute;
+    z-index: 999;
+    font-size: 1.4vh;
+    left: 1vh;
+    color: #ffffff;
+}
+
+.fa-bolt {
+    position: absolute;
+    z-index: 999;
+    font-size: 1.4vh;
+    right: 0.2vh;
+    top: 1.3vh;
+    color: #5891f9;
+}
+
+.interface-status-armor {
+    position: absolute;
+    width: 73.4%;
+    height: .85vh;
+    background: rgb(36, 36, 36);
+    left: 4%;
+    bottom: 4%;
+    clip-path: polygon(0 0, 100% 0%, 97% 100%, 0% 100%);
+    border-radius: 0.2vh 0vh 0vh 0.2vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    transition: all .2s;
+}
+
+.interface-status-stamina {
+    position: absolute;
+    width: 32%;
+    height: .55vh;
+    background: rgb(36, 36, 36);
+    right: 7%;
+    bottom: 70%;
+    border-radius: 1vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    transition: all .2s;
+}
+
+.interface-status {
+    position: relative;
+    width: 3.4vh;
+    height: 3.4vh;
+    margin: .2vh .5vh;
+    left: 2vh;
+    margin-top: 2.3vh;
+    /* border: 1px solid red; */
+    background-color: #212121;
+    border-radius: 50%;
+    /* border: 0.01vh solid #212121; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1.1);
+}
+
+.bg-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2vh;
+    height: 2vh;
+    border-radius: 100%;
+    background-color: #212121;
+}
+
+.text {
+    position: absolute;
+    color: white;
+    margin: 1;
+    font-size: 1.2vh;
+    z-index: 999;
+    font-weight: 600;
+    margin-left: 3.3vh;
+}
+
+
+
+.fa-solid.fa-brain,
+.fa-solid.fa-burger-cheese,
+.fa-solid.fa-cup-togo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1vh;
+}
+
+.status-shadow {
+    filter: drop-shadow(0vh 0vh 0.05vh #14abfc)
+}
+
+.status-shadow2 {
+    filter: drop-shadow(0vh 0vh 0.05vh #FFFF90)
+}
+
+.status-shadow3 {
+    filter: drop-shadow(0vh 0vh 0.05vh #FF9290)
+}
+
+#food {
+    stroke: url(#GradientColorfood);
+}
+
+#thirst {
+    stroke: url(#GradientColor3);
+}
+
+#stress {
+    stroke: url(#GradientColor);
+}
+
+#food,
+#thirst,
+#stress {
+    fill: none;
+    stroke-width: 14.777777777778%;
+    stroke-dasharray: 7.54vh;
+    stroke-dashoffset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.status-percent {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 0.6vh;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px black;
+    z-index: 1001;
+    pointer-events: none;
+}
+
+
+.Time-Date {
+    position: absolute;
+    top: 80%;
+    left: 157vh;
+    font-size: 1.4vh;
+    width: 14.5vh;
+    z-index: 999;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    background-color: #212121;
+    border-radius: 0.2vh;
+}
+
+/* .Calendar {
+    position: absolute;
+    left: 180vh;
+    top: 45%;
+    font-size: 1.6vh;
+    color: rgb(255, 255, 255);
+    width: 12vh;
+    z-index: 999;
+    text-align: center;
+    background-color: #212121;
+    border-radius: 0.2vh; 
+} */
+
+/* .icon{
+    position: absolute;
+    width: 0.8vh;
+    height: 0.8vh;
+    border-radius: 0.1vh;
+    rotate: 45deg;
+    right: 15.5vh;
+    top: 0.6vh;
+    background: #5991f9;
+    box-shadow: rgb(89, 145, 249) 0px 0px 15px;
+} */
+
+
+
+
+
+#textmic {
+    position: absolute;
+    text-align: center;
+    left: 10.6vh;
+    bottom: 4.1vh;
+    width: 6.5vh;
+    height: 2vh;
+    /* padding:  0.1% 0.8%; */
+    /* float: left; */
+    overflow: hidden;
+    border-radius: 0.2vh;
+    font-size: 1.2vh;
+    font-weight: bold;
+    /* background: #111111; */
+    z-index: 999;
+    color: #5991f9;
+}
+
+.fa-volume {
+    position: absolute;
+    z-index: 999;
+    font-size: 1.1vh;
+    left: 9.6vh;
+    top: 1.4vh;
+    color: #ffffff;
+}
+
+.micbox {
+    position: absolute;
+    right: 4vh;
+    bottom: 80%;
+    width: 2.5vh;
+    height: 2.5vh;
+    border-radius: 100vw;
+    border-radius: 1vw;
+    transition: width 0.s;
+}
+
+#micna1 {
+    position: absolute;
+    right: 16.8vh;
+    top: 7.65vh;
+    width: 0.5vh;
+    height: 0.95vh;
+    transition: width 0.3s;
+    transform: skew(-36deg);
+    background-color: #ff0000;
+}
+
+#micna2 {
+    position: absolute;
+    right: 15.9vh;
+    top: 7.65vh;
+    width: 0.5vh;
+    height: 0.95vh;
+    transition: width 0.3s;
+    transform: skew(-36deg);
+    background-color: #ff0000;
+}
+
+#micna3 {
+    position: absolute;
+    right: 14.9vh;
+    top: 7.65vh;
+    width: 0.5vh;
+    height: 0.95vh;
+    transition: width 0.3s;
+    transform: skew(-36deg);
+    background-color: #ff0000;
+}

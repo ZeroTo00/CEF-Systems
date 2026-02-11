@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nectar Bank</title>
+    <!-- Combined FontAwesome for reliability -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" />
+    <script src="https://kit.fontawesome.com/800ea6bf70.js" crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&family=Rajdhani:wght@500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        body {
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .bank-card {
+            background: #1a1a1a;
+            width: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.active .bank-card {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .header {
+            background: linear-gradient(90deg, #008cff, #00569d);
+            padding: 20px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .balance-box {
+            padding: 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .balance-label {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .balance-amount {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+        }
+
+        .player-info {
+            color: #008cff;
+            font-size: 14px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: #008cff;
+            border-bottom-color: #008cff;
+            background: rgba(0, 140, 255, 0.05);
+        }
+
+        .content {
+            padding: 25px;
+            min-height: 180px;
+        }
+
+        .tab-content {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
+
+        input {
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            width: 100%;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #008cff;
+            background: #282828;
+        }
+
+        .btn-confirm {
+            background: #008cff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .btn-confirm:hover {
+            background: #00a2ff;
+            transform: translateY(-2px);
+        }
+
+        .btn-confirm:active {
+            transform: translateY(0);
+        }
+
+        .close-btn {
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            font-size: 24px;
+            padding: 5px;
+            z-index: 100;
+        }
+
+        .close-btn:hover {
+            color: #ff4b2b;
+        }
+
+        .btn-close-bottom {
+            background: #333;
+            color: #888;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .btn-close-bottom:hover {
+            background: #444;
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bank-card">
+        <div class="header">
+            <h1><i class="fas fa-university"></i> ธนาคาร ACETOWN</h1>
+            <i class="fas fa-times close-btn" onclick="closeBank()"></i>
+        </div>
+
+        <div class="balance-box">
+            <span class="balance-label">ยอดเงินคงเหลือในบัญชี</span>
+            <p class="balance-amount" id="balance">$0</p>
+            <p class="player-info" id="playerName">กำลังโหลด...</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'withdraw')">ถอนเงิน</button>
+            <button class="tab-btn" onclick="switchTab(event, 'deposit')">ฝากเงิน</button>
+            <button class="tab-btn" onclick="switchTab(event, 'transfer')">โอนเงิน</button>
+        </div>
+
+        <div class="content">
+            <!-- Withdraw -->
+            <div id="withdraw" class="tab-content active">
+                <input type="number" id="withdrawInput" placeholder="ระบุจำนวนที่ต้องการถอน...">
+                <button class="btn-confirm" onclick="action('withdraw')">ยืนยันการถอนเงิน</button>
+                <button class="btn-close-bottom" onclick="closeBank()">ปิดเมนู</button>
+            </div>
+
+            <!-- Deposit -->
+            <div id="deposit" class="tab-content">
+                <input type="number" id="depositInput" placeholder="ระบุจำนวนที่ต้องการฝาก...">
+                <button class="btn-confirm" onclick="action('deposit')">ยืนยันการฝากเงิน</button>
+                <button class="btn-close-bottom" onclick="closeBank()">ปิดเมนู</button>
+            </div>
+
+            <!-- Transfer -->
+            <div id="transfer" class="tab-content">
+                <input type="number" id="transferTarget" placeholder="ระบุเลข ID ผู้รับ...">
+                <input type="number" id="transferAmount" placeholder="ระบุจำนวนที่ต้องการโอน...">
+                <button class="btn-confirm" onclick="action('transfer')">ยืนยันการโอนเงิน</button>
+                <button class="btn-close-bottom" onclick="closeBank()">ปิดเมนู</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- BRIDGE ---
+        let isClosedManually = false;
+        let isSyncing = false;
+
+        function sendToGame(cmd) {
+            console.log("Bridge Call:", cmd);
+            try {
+                // Try primary 'Android' bridge first (custom)
+                if (window.Android && typeof window.Android.sendToGame === 'function') {
+                    window.Android.sendToGame(cmd);
+                    return true;
+                }
+                // Try standard 'samp' bridge
+                if (window.samp && typeof window.samp.sendToGame === 'function') {
+                    window.samp.sendToGame(cmd);
+                    return true;
+                }
+                // Try legacy/alternative 'SAMP' bridge
+                if (window.SAMP && typeof window.SAMP.sendToGame === 'function') {
+                    window.SAMP.sendToGame(cmd);
+                    return true;
+                }
+            } catch (e) {
+                console.error("Bridge Error:", e);
+            }
+            return false;
+        }
+
+        window.receiveData = function (dataStr) {
+            try {
+                const data = JSON.parse(dataStr);
+                isSyncing = true;
+
+                if (data.action === "close") {
+                    document.body.classList.remove('active');
+                    isClosedManually = true;
+                } else if (data.action === "open") {
+                    isClosedManually = false;
+                    document.body.classList.add('active');
+                    updateData(data);
+                } else if (data.action === "update") {
+                    if (!isClosedManually) {
+                        document.body.classList.add('active');
+                        updateData(data);
+                    }
+                }
+            } catch (e) {
+                console.error("Parse Error: " + e);
+            }
+        };
+
+        // Aggressive bridge finding
+        let bridgeSignalSent = false;
+        let bridgeSearch = setInterval(() => {
+            if (sendToGame("/nx_bank JS Ready")) {
+                console.log("Bridge connected and signal sent.");
+                bridgeSignalSent = true;
+                clearInterval(bridgeSearch);
+            }
+        }, 1000);
+
+        function updateData(data) {
+            if (data.balance !== undefined) {
+                document.getElementById('balance').innerText = "$" + data.balance.toLocaleString();
+            }
+            if (data.playerName) {
+                let infoText = "บัญชี: " + data.playerName;
+                if (data.cash !== undefined) infoText += " | เงินติดตัว: $" + data.cash.toLocaleString();
+                document.getElementById('playerName').innerText = infoText;
+            }
+        }
+
+        function switchTab(event, tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            } else {
+                const btns = document.querySelectorAll('.tab-btn');
+                if (tabId === 'withdraw') btns[0].classList.add('active');
+                if (tabId === 'deposit') btns[1].classList.add('active');
+                if (tabId === 'transfer') btns[2].classList.add('active');
+            }
+
+            const content = document.getElementById(tabId);
+            if (content) content.classList.add('active');
+        }
+
+        function action(type) {
+            let cmd = "";
+            let val = 0;
+
+            if (type === 'withdraw') {
+                val = parseInt(document.getElementById('withdrawInput').value);
+                if (isNaN(val) || val <= 0) return alert("กรุณาระบุจำนวนเงินที่ถูกต้อง!");
+                cmd = "/nx_bank withdraw " + val;
+                document.getElementById('withdrawInput').value = "";
+            } else if (type === 'deposit') {
+                val = parseInt(document.getElementById('depositInput').value);
+                if (isNaN(val) || val <= 0) return alert("กรุณาระบุจำนวนเงินที่ถูกต้อง!");
+                cmd = "/nx_bank deposit " + val;
+                document.getElementById('depositInput').value = "";
+            } else if (type === 'transfer') {
+                let target = parseInt(document.getElementById('transferTarget').value);
+                val = parseInt(document.getElementById('transferAmount').value);
+                if (isNaN(target) || isNaN(val) || val <= 0) return alert("กรุณาระบุ ID และจำนวนเงินที่ถูกต้อง!");
+                cmd = "/nx_bank transfer " + target + " " + val;
+                document.getElementById('transferTarget').value = "";
+                document.getElementById('transferAmount').value = "";
+            }
+
+            if (!sendToGame(cmd)) {
+                // Flash the card border red as a visual feedback of failure
+                document.querySelector('.bank-card').style.borderColor = 'red';
+                setTimeout(() => { document.querySelector('.bank-card').style.borderColor = 'rgba(255,255,255,0.05)'; }, 500);
+                console.log("Failed to send command - bridge missing:", cmd);
+            }
+        }
+
+        function closeBank() {
+            if (!document.body.classList.contains('active')) return;
+            isClosedManually = true;
+            document.body.classList.remove('active');
+
+            // Try closing via bridge
+            try {
+                if (window.Android) {
+                    if (typeof window.Android.releaseFocus === 'function') window.Android.releaseFocus();
+                    if (typeof window.Android.closeUI === 'function') window.Android.closeUI();
+                }
+            } catch (e) { }
+            sendToGame("/nx_bank close");
+        }
+
+        // Test mode - only if NOT syncing and NO bridge after 3s
+        setTimeout(() => {
+            if (!isSyncing && !bridgeSignalSent) {
+                console.log("No bridge detected - test mode");
+                receiveData(JSON.stringify({ action: 'open', balance: 0, playerName: "TEST_PLAYER", cash: 500 }));
+            }
+        }, 5000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Prompt:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>SAMP Scoreboard</title>
+</head>
+
+<body>
+    <div id="app" style="display: none;">
+        <div class="scoreboard-wrapper">
+            <!-- Top Section -->
+            <div class="board-top">
+                <div class="info-container">
+                    <!-- Row 1: Job (Full Width) -->
+                    <div class="data-row full">
+                        <span class="label">อาชีพ :</span>
+                        <span id="my_job" class="value">กำลังโหลด...</span>
+                    </div>
+                    <!-- Row 2: ID and Name (Two Columns) -->
+                    <div class="row-flex">
+                        <div class="data-row half">
+                            <span class="label">ID :</span>
+                            <span id="my_id" class="value">0</span>
+                        </div>
+                        <div class="data-row half">
+                            <span class="label">ชื่อ :</span>
+                            <span id="my_fullname" class="value">กำลังโหลด...</span>
+                        </div>
+                    </div>
+                    <!-- Row 3: Player count and Phone (Two Columns) -->
+                    <div class="row-flex">
+                        <div class="data-row half">
+                            <span class="label">จำนวนผู้เล่น :</span>
+                            <span id="players" class="value">0</span>
+                        </div>
+                        <div class="data-row half">
+                            <span class="label">เบอร์โทรศัพท์ :</span>
+                            <span id="my_phonenumber" class="value">000000</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Logo Area -->
+                <div class="logo-area">
+                    <img src="logo.png" alt="N Logo" class="logo-img">
+                </div>
+            </div>
+
+            <!-- Bottom Section -->
+            <div class="board-bottom">
+                <div class="job-status-box">
+                    <span class="label">หมอ :</span>
+                    <span id="ems" class="value">0</span>
+                </div>
+                <div class="job-status-box">
+                    <span class="label">ตำรวจ :</span>
+                    <span id="police" class="value">0</span>
+                </div>
+                <div class="job-status-box">
+                    <span class="label">ช่าง :</span>
+                    <span id="mc" class="value">0</span>
+                </div>
+                <div class="job-status-box">
+                    <span class="label">สภา :</span>
+                    <span id="council" class="value">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="jquery-3.4.1.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

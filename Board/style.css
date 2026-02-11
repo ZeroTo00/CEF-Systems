@@ -1,0 +1,168 @@
+:root {
+  --bg-gradient: linear-gradient(90deg, #4facfe 0%, #a26ab3 50%, #dc5f91 100%);
+  --row-bg: rgba(20, 20, 20, 0.4);
+  --border-color: rgba(255, 255, 255, 0.2);
+  --accent-purple: #a26ab3;
+  --text-color: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Kanit', sans-serif;
+}
+
+body {
+  background: transparent;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Move to top */
+  padding-top: 50px;
+  /* Gap from the top edge */
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Move to top */
+}
+
+.scoreboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Slightly tighter gap */
+  animation: slideIn 0.5s ease-out;
+}
+
+/* Common Box Style */
+.board-top,
+.board-bottom {
+  background: var(--bg-gradient);
+  border: 2px solid var(--accent-purple);
+  border-radius: 12px;
+  padding: 12px;
+  /* Tighter padding */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top Section */
+.board-top {
+  width: 550px;
+  /* Reduced width from 700px */
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logo-area {
+  width: 110px;
+  /* Reduced logo container */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-img {
+  max-width: 90px;
+  /* Reduced logo size */
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+}
+
+/* Data Rows */
+.data-row {
+  background: var(--row-bg);
+  border-radius: 6px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.data-row.full {
+  width: 100%;
+}
+
+.row-flex {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.data-row.half {
+  flex: 1;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 300;
+  margin-right: 10px;
+  color: #e0e0e0;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Bottom Section */
+.board-bottom {
+  width: 550px;
+  /* Matched to top width */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.job-status-box {
+  background: var(--row-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.job-status-box .label {
+  margin-right: 0;
+  font-size: 14px;
+}
+
+.job-status-box .value {
+  font-size: 16px;
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
